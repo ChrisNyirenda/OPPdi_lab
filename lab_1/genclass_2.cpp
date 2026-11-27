@@ -22,15 +22,14 @@ public:
         setId(id); setName(name); setSequence(sequence);};
 }; 
 
-class Sequence {
+class BaseSequence {
 private : 
     string type ; 
-    string data ; 
 public : 
     void setType(string newtype){ type = newtype  ; } 
     void setData(string newData){ data = newData ; }
     //constractor
-    Sequence(string type , string data) {
+    BaseSequence(string type , string data) {
         setType(type) ; 
         setData(data) ; 
         cout<< "obj created" ; 
@@ -38,11 +37,17 @@ public :
   void printLength() const {cout << "The length of " << type << " is " << data.length() << endl;}
   void describe() const {cout << "Type: " << type << " | Data: " << data << endl;}
   //destractor
-  ~Sequence(){cout << "obj destroyed" ; }
+  ~Sequence(){cout << "obj destroyed" ; } 
 
+   protected :
+    string data ; 
+   
 
 };
 
+Class DNA: Class BaseSequence  {
+
+}
 
 class Isoform{ 
 private :   
