@@ -37,7 +37,7 @@ public:
     static int count;
     int getCount()
     {
-        cout << "the count is of objects created is : " << count << "\n";
+        cout << "the count is of objects created is : " << count << "\n ";
         return BaseSequence::count;
     };
 
@@ -48,16 +48,15 @@ public:
     {
         setType(type);
         setData(data);
-        count += 1;
-        cout << "obj created\n";
+        cout << "obj created\n ";
     }
     void printLength() const { cout << "The length of " << type << " is " << data.length() << endl; }
-    virtual void describe() const { cout << "Type: " << type << " | Data: " << data << endl; }
+    virtual void describe()  const = 0 ; 
+    virtual bool isValid() = 0 ; 
     // destractor
     virtual ~BaseSequence()
     {
-        count--;
-        cout << "obj destroyed\n";
+        cout << "Base Seq object was destroyed\n ";
     }
 
 protected:
@@ -73,18 +72,18 @@ public:
     DNASequence(string data) : BaseSequence("DNASequence", data)
     {
         BaseSequence::count += 1;
-        cout << "dna OBJ created\n";
+        cout << "dna OBJ created\n ";
     }
 
     void describe() const override
     {
-        cout << "DNA sequence :" << data << "\n";
+        cout << "DNA sequence :" << data << "\n ";
     }
-    bool isValid()
+    bool isValid() override 
     {
         if (data.empty())
         {
-            cout << "DNA " << data << " FALSE\n";
+            cout << "DNA " << data << " FALSE\n ";
             return false;
         }
         char arr[4] = {'A', 'C', 'G', 'T'};
@@ -106,14 +105,19 @@ public:
         }
         if (invalidCount == 0)
         {
-            cout << "DNA " << data << " TRUE\n";
+            cout << "DNA " << data << " TRUE\n ";
             return true;
         }
         else
         {
-            cout << "DNA " << data << " FALSE\n";
+            cout << "DNA " << data << " FALSE\n ";
             return false;
         }
+    }
+    virtual ~DNASequence()
+    {
+        count--;
+        cout << "DNA Object was destroyed\n ";
     }
 };
 
@@ -128,13 +132,13 @@ public:
     }
     void describe() const override
     {
-        cout << "RNA sequence : " << data << "\n";
+        cout << "RNA sequence : " << data << "\n ";
     }
-    bool isValid()
+    bool isValid() override 
     {
         if (data.empty())
         {
-            cout << "RNA " << data << " FALSE\n";
+            cout << "RNA " << data << " FALSE\n ";
             return false;
         }
         char arr[4] = {'A', 'C', 'G', 'U'};
@@ -156,14 +160,19 @@ public:
         }
         if (invalidCount == 0)
         {
-            cout << "RNA " << data << " TRUE\n";
+            cout << "RNA " << data << " TRUE\n ";
             return true;
         }
         else
         {
-            cout << "RNA " << data << " FALSE\n";
+            cout << "RNA " << data << " FALSE\n ";
             return false;
         }
+    }
+      virtual ~RNASequence()
+    {
+        count--;
+        cout << "RNA Object was destroyed\n ";
     }
 };
 
@@ -173,18 +182,19 @@ public:
     ProteinSequence(string data) : BaseSequence("ProteinSequence", data)
     {
         BaseSequence::count += 1;
-        cout << "Protein OBJ created ";
+        cout << "Protein OBJ created \n ";
     }
 
     void describe() const override
     {
-        cout << "Protein sequence :" << data << "\n";
+        cout << "Protein sequence :" << data << "\n ";
     }
-    bool isValid()
+
+    bool isValid() override
     {
         if (data.empty())
         {
-            cout << "RNA " << data << " FALSE\n";
+            cout << "Protein " << data << " FALSE\n ";
             return false;
         }
 
@@ -205,18 +215,23 @@ public:
                 }
             }
             invalidCount += status;
-        }
+        } 
 
         if (invalidCount == 0)
         {
-            cout << "RNA " << data << " TRUE\n";
+            cout << "Protein " << data << " TRUE\n ";
             return true;
         }
         else
-        {
-            cout << "RNA " << data << " FALSE\n";
+       {
+            cout << "Protein " << data << " FALSE\n ";
             return false;
         }
+    }
+    virtual ~ProteinSequence()
+    {
+        count--;
+        cout << "Protein Object was destroyed\n ";
     }
 };
 
@@ -247,7 +262,7 @@ public:
     // destractor
     ~Isoform()
     {
-        cout << "isoform obj destroyed\n";
+        cout << "isoform obj destroyed\n ";
     }
 };
 
@@ -303,49 +318,45 @@ public:
 };
 
 int main()
-{
-    
-    DNASequence dna("ACTGGAGAAA");
-    DNASequence dna1("ACTGGCTGAGAAAU");
-    dna.describe();
-    dna1.describe();
-    dna.isValid();
-    dna1.isValid();
-    dna.getCount();
-    dna1.getCount();
-    dna.printLength();
+{   
+    vector<BaseSequence*> SeqVector  ; 
 
-    cout<<"                                              " << "\n"<<"\n" ; 
+    BaseSequence* s1 = new DNASequence("ACGTACGT");
+    BaseSequence* s2 = new RNASequence("AUGGCUAG");
+    BaseSequence* s3 = new ProteinSequence("MTAPQL");
 
-    RNASequence rna("ACCUGGGAU");
-    RNASequence rna1("ACTGACCT");
-    rna.describe();
-    rna1.describe();
-    rna.isValid();
-    rna1.isValid();
-    rna.getCount();
-    rna.printLength();
-    cout<<"                                              " << "\n"<<"\n" ;
+    SeqVector.push_back(s1) ; 
+    SeqVector.push_back(s2);
+    SeqVector.push_back(s3); 
 
-    ProteinSequence prot("GAVLITSMCPFYWHKRDE");
-    ProteinSequence prot1("GAVLI123");
-    prot.describe();
-    prot1.describe();
-    prot.isValid();
-    prot1.isValid();
-    prot.getCount();
-    prot.printLength();
+    SeqVector[0]->describe();
+    SeqVector[1]->describe(); 
+    SeqVector[2]->describe();
+
+    SeqVector[0]->isValid();
+    SeqVector[1]->isValid();
+    SeqVector[2]->isValid();
+
+    SeqVector[0]->printLength();
+    SeqVector[1]->printLength();
+    SeqVector[2]->printLength();
+
+    SeqVector.erase(SeqVector.begin());
+    SeqVector.erase(SeqVector.begin() + 1 ,SeqVector.begin() + 2 ) ;
+
+    Isoform iso1(1, "TP53-201", "AUGGCCUAA");
+    Isoform iso2(2, "TP53-202", "AUGGGAUAG");
+
+    Gene gene("ENSG00000141510", "TP53", "chr17", 7668421, 7687490, '-');
+    gene.addIsoform(iso1);
+    gene.addIsoform(iso2);
+
+    gene.describe() ; 
 
 
-    Gene gene("ENSG1234", "BRCA1", "chr1", 43044295, 43170245, '+'); 
-    
-    Isoform iso(1 , "BRCA1-202", "AUGCUAGCU");
-    Isoform iso1(2, "BRCA1-203", "GGCUAGCUAG");
-    iso.isValid(); 
-    iso1.isValid();
-    gene.addIsoform(iso);
-    gene.addIsoform(iso1); 
-    gene.describe();  
+
+
+
 
 
     return 0;
