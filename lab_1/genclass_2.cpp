@@ -27,8 +27,8 @@ public:
     };
 };
 
-///////////////// new base class
-class BaseSequence
+///////////////// new base abstract class
+class Sequence
 {
 private:
     string type;
@@ -37,53 +37,62 @@ public:
     static int count;
     int getCount()
     {
-        cout << "the count is of objects created is : " << count << "\n ";
-        return BaseSequence::count;
+        cout << "the count is of objects created is : " << count << " \n \n ";
+        return Sequence::count;
     };
 
     void setType(string newtype) { type = newtype; }
     void setData(string newData) { data = newData; }
     // constractor
-    BaseSequence(string type, string data)
+    Sequence(string type, string data)
     {
         setType(type);
         setData(data);
-        cout << "obj created\n ";
+        cout << "obj created \n \n ";
     }
-    void printLength() const { cout << "The length of " << type << " is " << data.length() << endl; }
+    void length() const { cout << "The length of " << type << " is " << data.length() << endl; }
+    // Pure Virtual 
     virtual void describe()  const = 0 ; 
     virtual bool isValid() = 0 ; 
     // destractor
-    virtual ~BaseSequence()
+
+    virtual ~Sequence()
     {
-        cout << "Base Seq object was destroyed\n ";
+        cout << "Base Seq object was destroyed \n \n ";
     }
 
 protected:
     string data;
 };
-int BaseSequence::count = 0;
+// initializing  the value to 0
+int Sequence::count = 0;
 
 //////////////// dirived class
-class DNASequence : public BaseSequence
+
+
+class DNASequence : public Sequence
 {
 
 public:
-    DNASequence(string data) : BaseSequence("DNASequence", data)
+    // constractor 
+    DNASequence(string data) : Sequence("DNASequence", data)
     {
-        BaseSequence::count += 1;
-        cout << "dna OBJ created\n ";
+        Sequence::count += 1;
+        cout << "dna OBJ created \n \n ";
     }
 
+    // describe method override 
     void describe() const override
     {
-        cout << "DNA sequence :" << data << "\n ";
+        cout << "DNA sequence :" << data << " \n \n ";
     }
+
+    // is Valid mathod override
     bool isValid() override 
     {
         if (data.empty())
         {
-            cout << "DNA " << data << " FALSE\n ";
+            cout << "DNA " << data << " FALSE \n \n ";
             return false;
         }
         char arr[4] = {'A', 'C', 'G', 'T'};
@@ -105,40 +114,42 @@ public:
         }
         if (invalidCount == 0)
         {
-            cout << "DNA " << data << " TRUE\n ";
+            cout << "DNA " << data << " TRUE \n \n ";
             return true;
         }
         else
         {
-            cout << "DNA " << data << " FALSE\n ";
+            cout << "DNA " << data << " FALSE \n \n ";
             return false;
         }
     }
-    virtual ~DNASequence()
+    ~DNASequence() override 
     {
         count--;
-        cout << "DNA Object was destroyed\n ";
+        cout << "DNA Object was destroyed \n \n ";
     }
 };
 
 ////////////////////
-class RNASequence : public BaseSequence
+class RNASequence : public Sequence
 {
 public:
-    RNASequence(string data) : BaseSequence("RNASequence", data)
+    // constracor
+    RNASequence(string data) : Sequence("RNASequence", data)
     {
-        BaseSequence::count += 1;
+        Sequence::count += 1;
         cout << "RNA OBJ created ";
     }
+    //override the functions 
     void describe() const override
     {
-        cout << "RNA sequence : " << data << "\n ";
+        cout << "RNA sequence : " << data << " \n \n ";
     }
     bool isValid() override 
     {
         if (data.empty())
         {
-            cout << "RNA " << data << " FALSE\n ";
+            cout << "RNA " << data << " FALSE \n \n ";
             return false;
         }
         char arr[4] = {'A', 'C', 'G', 'U'};
@@ -160,41 +171,41 @@ public:
         }
         if (invalidCount == 0)
         {
-            cout << "RNA " << data << " TRUE\n ";
+            cout << "RNA " << data << " TRUE \n \n ";
             return true;
         }
         else
         {
-            cout << "RNA " << data << " FALSE\n ";
+            cout << "RNA " << data << " FALSE \n \n ";
             return false;
         }
     }
-      virtual ~RNASequence()
+    ~RNASequence() override
     {
         count--;
-        cout << "RNA Object was destroyed\n ";
+        cout << "RNA Object was destroyed \n \n ";
     }
 };
 
-class ProteinSequence : public BaseSequence
+class ProteinSequence : public Sequence
 {
 public:
-    ProteinSequence(string data) : BaseSequence("ProteinSequence", data)
+    ProteinSequence(string data) : Sequence("ProteinSequence", data)
     {
-        BaseSequence::count += 1;
-        cout << "Protein OBJ created \n ";
+        Sequence::count += 1;
+        cout << "Protein OBJ created  \n \n ";
     }
 
     void describe() const override
     {
-        cout << "Protein sequence :" << data << "\n ";
+        cout << "Protein sequence :" << data << " \n \n ";
     }
 
     bool isValid() override
     {
         if (data.empty())
         {
-            cout << "Protein " << data << " FALSE\n ";
+            cout << "Protein " << data << " FALSE \n \n ";
             return false;
         }
 
@@ -219,19 +230,19 @@ public:
 
         if (invalidCount == 0)
         {
-            cout << "Protein " << data << " TRUE\n ";
+            cout << "Protein " << data << " TRUE \n \n ";
             return true;
         }
         else
        {
-            cout << "Protein " << data << " FALSE\n ";
+            cout << "Protein " << data << " FALSE \n \n ";
             return false;
         }
     }
-    virtual ~ProteinSequence()
+    ~ProteinSequence() override
     {
         count--;
-        cout << "Protein Object was destroyed\n ";
+        cout << "Protein Object was destroyed \n \n ";
     }
 };
 
@@ -262,7 +273,7 @@ public:
     // destractor
     ~Isoform()
     {
-        cout << "isoform obj destroyed\n ";
+        cout << "isoform obj destroyed \n \n ";
     }
 };
 
@@ -319,30 +330,46 @@ public:
 
 int main()
 {   
-    vector<BaseSequence*> SeqVector  ; 
+    vector<Sequence*> SeqVector  ; 
+    
+    // i created the objects using the pointer method 
+    Sequence* s1 = new DNASequence("ACGTACGT");
+    Sequence* s2 = new RNASequence("AUGGCUAG");
+    Sequence* s3 = new ProteinSequence("MTAPQL");
 
-    BaseSequence* s1 = new DNASequence("ACGTACGT");
-    BaseSequence* s2 = new RNASequence("AUGGCUAG");
-    BaseSequence* s3 = new ProteinSequence("MTAPQL");
-
+    // inserting the objects into the vector    
     SeqVector.push_back(s1) ; 
     SeqVector.push_back(s2);
     SeqVector.push_back(s3); 
 
+    // using the describe function for each object using the pointer 
     SeqVector[0]->describe();
     SeqVector[1]->describe(); 
     SeqVector[2]->describe();
 
+    // same thing but with the isvalid 
     SeqVector[0]->isValid();
     SeqVector[1]->isValid();
     SeqVector[2]->isValid();
 
-    SeqVector[0]->printLength();
-    SeqVector[1]->printLength();
-    SeqVector[2]->printLength();
+    // and at last with the pring length
+    SeqVector[0]->length();
+    SeqVector[1]->length();
+    SeqVector[2]->length();
 
-    SeqVector.erase(SeqVector.begin());
-    SeqVector.erase(SeqVector.begin() + 1 ,SeqVector.begin() + 2 ) ;
+    // testint the get count method 
+    s3->getCount();
+
+    // deleting the objects from the vector 
+
+   for (size_t i = 0; i < SeqVector.size(); ++i) {
+    // just to test the proccess
+    //SeqVector[i]->describe();
+    //cout << "got deleted\n" 
+    delete SeqVector[i];
+    SeqVector[i] = nullptr;
+    }
+
 
     Isoform iso1(1, "TP53-201", "AUGGCCUAA");
     Isoform iso2(2, "TP53-202", "AUGGGAUAG");
@@ -353,7 +380,8 @@ int main()
 
     gene.describe() ; 
 
-
+    s3->getCount() ; 
+    
 
 
 
